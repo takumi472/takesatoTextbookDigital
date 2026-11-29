@@ -3,32 +3,11 @@
    Renders any book from site/data/html/<book-id>.json
    ===================================================== */
 
-let speechSlow = true;
-let preferredJaVoice = null;
-
-function pickJapaneseVoice() {
-  if (!("speechSynthesis" in window)) return null;
-  const voices = window.speechSynthesis.getVoices() || [];
-  const jaVoices = voices.filter((v) => /^ja/i.test(v.lang));
-  if (jaVoices.length === 0) return null;
-  const priorities = ["Kyoko (Enhanced)", "Kyoko", "Google 日本語", "Nanami", "O-Ren", "Haruka", "Hattori"];
-  for (const name of priorities) {
-    const found = jaVoices.find((v) => v.name.includes(name));
-    if (found) return found;
-  }
-  return jaVoices.find((v) => v.localService) || jaVoices[0];
+if (typeof window.stripRubyForSpeech !== "function") {
+  window.stripRubyForSpeech = (str) => (str || "").replace(/\{([^|{}]+)\|([^{}]+)\}/g, "$2");
 }
-
-if ("speechSynthesis" in window) {
-  preferredJaVoice = pickJapaneseVoice();
-  window.speechSynthesis.onvoiceschanged = () => {
-    preferredJaVoice = pickJapaneseVoice();
-  };
-}
-
-function stripRubyForSpeech(str) {
-  // Turn {漢字|かんじ} into かんじ so speech synthesis pronounces accurately
-  return (str || "").replace(/\{([^|{}]+)\|([^{}]+)\}/g, "$2");
+if (typeof window.speakJa !== "function") {
+  window.speakJa = () => {};
 }
 
 function renderRubyHTML(str) {
@@ -37,20 +16,6 @@ function renderRubyHTML(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
   return esc.replace(/\{([^|{}]+)\|([^{}]+)\}/g, "<ruby>$1<rt>$2</rt></ruby>");
-}
-
-function speakJa(text) {
-  if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const clean = stripRubyForSpeech(text);
-  const u = new SpeechSynthesisUtterance(clean);
-  u.lang = "ja-JP";
-  if (!preferredJaVoice) preferredJaVoice = pickJapaneseVoice();
-  if (preferredJaVoice) u.voice = preferredJaVoice;
-  u.rate = speechSlow ? 0.62 : 0.85;
-  u.pitch = 1.0;
-  u.volume = 1.0;
-  window.speechSynthesis.speak(u);
 }
 
 function normalizeAns(str) {
@@ -140,9 +105,10 @@ function bindGlobalEvents() {
   els.nextSecBtn.addEventListener("click", () => goTo(state.currentIndex + 1));
 
   els.toggleSpeedBtn.addEventListener("click", () => {
-    speechSlow = !speechSlow;
-    els.toggleSpeedBtn.classList.toggle("active", speechSlow);
-    els.toggleSpeedBtn.textContent = speechSlow ? "音声：ゆっくり" : "音声：ふつう";
+    const nextSlow = !(window.isSpeechSlow ? window.isSpeechSlow() : true);
+    if (window.setSpeechSlow) window.setSpeechSlow(nextSlow);
+    els.toggleSpeedBtn.classList.toggle("active", nextSlow);
+    els.toggleSpeedBtn.textContent = nextSlow ? "音声：ゆっくり" : "音声：ふつう";
   });
 
   els.toggleRubyBtn.addEventListener("click", () => {
@@ -176,7 +142,8 @@ function renderTOC() {
 
 function goTo(idx) {
   if (!state.book || idx < 0 || idx >= state.book.pages.length) return;
-  window.speechSynthesis?.cancel();
+  if (window.stopSpeechJa) window.stopSpeechJa();
+  else window.speechSynthesis?.cancel();
   state.currentIndex = idx;
   history.replaceState(null, "", `?book=${encodeURIComponent(state.bookId)}#p${idx + 1}`);
   renderPage(idx);
@@ -289,6 +256,7 @@ function setupTraceCanvas(canvas, onDraw) {
 }
 
 async function runInlineTraceCheck(canvases, getActiveCanvas, targetChar, expectedStrokes, msgEl, speakText) {
+  if (window.unlockSpeechAudio) window.unlockSpeechAudio();
   if (!window.evaluateHandwritingCanvas) return;
   if (window.loadStrokeOrderData) await window.loadStrokeOrderData();
 

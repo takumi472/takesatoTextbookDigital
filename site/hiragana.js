@@ -13,43 +13,8 @@ function saveMemo(char, val) {
   try { localStorage.setItem(STORAGE_MEMO, JSON.stringify(m)); } catch {}
 }
 
-let speechSlow = true;
-let preferredJaVoice = null;
-
-function pickJapaneseVoice() {
-  if (!("speechSynthesis" in window)) return null;
-  const voices = window.speechSynthesis.getVoices() || [];
-  const jaVoices = voices.filter((v) => /^ja/i.test(v.lang));
-  if (jaVoices.length === 0) return null;
-
-  // Prefer clear, natural Japanese voices on macOS / Chrome / Edge
-  const priorities = ["Kyoko (Enhanced)", "Kyoko", "Google 日本語", "Nanami", "O-Ren", "Haruka", "Hattori"];
-  for (const name of priorities) {
-    const found = jaVoices.find((v) => v.name.includes(name));
-    if (found) return found;
-  }
-  return jaVoices.find((v) => v.localService) || jaVoices[0];
-}
-
-if ("speechSynthesis" in window) {
-  preferredJaVoice = pickJapaneseVoice();
-  window.speechSynthesis.onvoiceschanged = () => {
-    preferredJaVoice = pickJapaneseVoice();
-  };
-}
-
-function speakJa(text) {
-  if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "ja-JP";
-  if (!preferredJaVoice) preferredJaVoice = pickJapaneseVoice();
-  if (preferredJaVoice) u.voice = preferredJaVoice;
-  // Clear and slow by default (0.62x), toggleable to normal (0.85x)
-  u.rate = speechSlow ? 0.62 : 0.85;
-  u.pitch = 1.0;
-  u.volume = 1.0;
-  window.speechSynthesis.speak(u);
+if (typeof window.speakJa !== "function") {
+  window.speakJa = () => {};
 }
 
 function normalizeJa(str) {
@@ -342,9 +307,10 @@ function bindGlobalEvents() {
   els.nextSecBtn.addEventListener("click", () => goTo(currentIndex + 1));
 
   els.toggleSpeedBtn.addEventListener("click", () => {
-    speechSlow = !speechSlow;
-    els.toggleSpeedBtn.classList.toggle("active", speechSlow);
-    els.toggleSpeedBtn.textContent = speechSlow ? "音声：ゆっくり" : "音声：ふつう";
+    const nextSlow = !(window.isSpeechSlow ? window.isSpeechSlow() : true);
+    if (window.setSpeechSlow) window.setSpeechSlow(nextSlow);
+    els.toggleSpeedBtn.classList.toggle("active", nextSlow);
+    els.toggleSpeedBtn.textContent = nextSlow ? "音声：ゆっくり" : "音声：ふつう";
   });
 
   els.toggleRomajiBtn.addEventListener("click", () => {
@@ -372,6 +338,7 @@ function renderTOC() {
 
 function goTo(idx) {
   if (idx < 0 || idx >= PAGES.length) return;
+  if (window.stopSpeechJa) window.stopSpeechJa();
   currentIndex = idx;
   history.replaceState(null, "", `#p${PAGES[idx].id}`);
   renderPage(idx);
