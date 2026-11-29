@@ -620,17 +620,36 @@ body.hide-romaji .romaji {
   padding: 10px 12px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
+}
+
+.trace-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 104px);
+  gap: 8px;
+}
+
+.trace-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-left: auto;
+  align-items: stretch;
+}
+
+.trace-actions .trace-clear-btn {
+  margin-left: 0;
+  padding: 6px 10px;
 }
 
 .trace-box {
   position: relative;
-  width: 68px;
-  height: 68px;
+  width: 104px;
+  height: 104px;
   background: #fff;
   border: 1.5px solid #cbd5e1;
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: hidden;
   /* Crosshair guide lines */
   background-image:
@@ -644,14 +663,15 @@ body.hide-romaji .romaji {
   display: grid;
   place-items: center;
   font-family: var(--font-kyokasho);
-  font-size: 46px;
+  font-size: 74px;
+  line-height: 1;
   color: rgba(148, 163, 184, 0.36);
   pointer-events: none;
   user-select: none;
 }
 
 .trace-guide.yoon {
-  font-size: 32px;
+  font-size: 50px;
 }
 
 .trace-canvas {
@@ -767,7 +787,7 @@ body.hide-romaji .romaji {
 .vocab-write-box {
   position: relative;
   width: 100%;
-  height: 92px;
+  height: 124px;
   background: #ffffff;
   border: 1.5px solid #cbd5e1;
   border-radius: 9px;
@@ -1349,7 +1369,7 @@ body.hide-romaji .romaji {
 
 .wp-shell {
   width: 100%;
-  max-width: 480px;
+  max-width: 580px;
   max-height: 96dvh;
   background: #f8fafc;
   border-radius: 18px;
@@ -1524,8 +1544,8 @@ body.hide-romaji .romaji {
 
 .wp-pad-wrap {
   position: relative;
-  width: min(86vw, 48dvh, 360px);
-  height: min(86vw, 48dvh, 360px);
+  width: min(90vw, 56dvh, 460px);
+  height: min(90vw, 56dvh, 460px);
   background: #ffffff;
   border: 2.5px solid #334155;
   border-radius: 12px;
@@ -1542,7 +1562,7 @@ body.hide-romaji .romaji {
   display: grid;
   place-items: center;
   font-family: var(--font-kyokasho);
-  font-size: min(56vw, 34dvh, 250px);
+  font-size: min(68vw, 44dvh, 360px);
   line-height: 1;
   color: rgba(148, 163, 184, 0.28);
   pointer-events: none;
@@ -1550,12 +1570,12 @@ body.hide-romaji .romaji {
 }
 
 .wp-guide-char.yoon {
-  font-size: min(38vw, 24dvh, 175px);
+  font-size: min(46vw, 30dvh, 240px);
 }
 
 .wp-pad-wrap.wide-pad {
-  width: min(92vw, 520px);
-  height: min(50vw, 44dvh, 275px);
+  width: min(94vw, 620px);
+  height: min(54vw, 48dvh, 320px);
   background-image: linear-gradient(to bottom, transparent calc(50% - 1px), #cbd5e1 calc(50% - 1px), #cbd5e1 calc(50% + 1px), transparent calc(50% + 1px));
 }
 
@@ -1836,8 +1856,8 @@ body.hide-romaji .romaji {
     border-radius: 0;
   }
   .wp-pad-wrap {
-    width: min(88vw, 50dvh, 380px);
-    height: min(88vw, 50dvh, 380px);
+    width: min(92vw, 56dvh, 420px);
+    height: min(92vw, 56dvh, 420px);
   }
 }
 
@@ -1869,14 +1889,14 @@ body.hide-romaji .romaji {
     border-right: 1px solid var(--border);
   }
   .wp-pad-wrap {
-    width: min(76dvh, 46vw, 330px);
-    height: min(76dvh, 46vw, 330px);
+    width: min(80dvh, 50vw, 390px);
+    height: min(80dvh, 50vw, 390px);
   }
   .wp-guide-char {
-    font-size: min(52dvh, 32vw, 220px);
+    font-size: min(60dvh, 38vw, 290px);
   }
   .wp-guide-char.yoon {
-    font-size: min(36dvh, 22vw, 155px);
+    font-size: min(42dvh, 26vw, 195px);
   }
   .wp-banner {
     grid-column: 2;

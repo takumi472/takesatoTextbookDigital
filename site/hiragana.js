@@ -613,14 +613,18 @@ function renderKanaPage(page) {
         </div>
       </div>
       <div class="tracing-row">
-        ${[true, true, false, false].map((hasGuide) => `
-          <div class="trace-box">
-            ${hasGuide ? `<span class="trace-guide${yClass}">${item.c}</span>` : ""}
-            <canvas class="trace-canvas" width="136" height="136"></canvas>
-          </div>
-        `).join("")}
-        <button type="button" class="write-open-btn" data-role="open-pad">✍️ 大きく書く</button>
-        <button type="button" class="trace-clear-btn">けす</button>
+        <div class="trace-grid-2x2">
+          ${[true, true, false, false].map((hasGuide) => `
+            <div class="trace-box">
+              ${hasGuide ? `<span class="trace-guide${yClass}">${item.c}</span>` : ""}
+              <canvas class="trace-canvas" width="208" height="208"></canvas>
+            </div>
+          `).join("")}
+        </div>
+        <div class="trace-actions">
+          <button type="button" class="write-open-btn" data-role="open-pad">✍️ 大きく書く</button>
+          <button type="button" class="trace-clear-btn">けす</button>
+        </div>
       </div>
       <div class="mobile-write-footer">
         <button type="button" class="write-open-btn" data-role="open-pad-mobile">✍️ 「${item.c}」を大きく書く練習</button>

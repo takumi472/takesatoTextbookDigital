@@ -989,6 +989,21 @@
     ctx.lineTo(gx(last), gy(last));
   }
 
+  function fitRefToCanvas(ref, w, h) {
+    const rB = strokesBounds(ref);
+    const span = Math.max(rB.w, rB.h, 350);
+    // Fill ~85% of the writing square, centered nicely
+    const fitScale = Math.min(1.42, 850 / span);
+    const sx = w / 1000;
+    const sy = h / 1000;
+    return ref.map((st) =>
+      st.map(([x, y]) => [
+        (500 + (x - rB.cx) * fitScale) * sx,
+        (500 + (y - rB.cy) * fitScale) * sy,
+      ])
+    );
+  }
+
   function drawGuideOverlay(forceVisible = false, highlightWrong = false) {
     if (!modalEl) return;
     const guideCanvas = modalEl.querySelector('[data-wp="guide-canvas"]');
@@ -1005,8 +1020,7 @@
 
     const w = guideCanvas.width;
     const h = guideCanvas.height;
-    const sx = w / 1000;
-    const sy = h / 1000;
+    const scaledRef = fitRefToCanvas(ref, w, h);
 
     // Draw faint stroke guide lines
     ctx.save();
@@ -1015,21 +1029,21 @@
 
     const nextIdx = strokes.length < ref.length ? strokes.length : -1;
 
-    ref.forEach((st, i) => {
-      traceSmoothCurve(ctx, st, sx, sy);
+    scaledRef.forEach((st, i) => {
+      traceSmoothCurve(ctx, st, 1, 1);
 
       if (highlightWrong) {
-        ctx.strokeStyle = "rgba(37, 99, 235, 0.34)";
-        ctx.lineWidth = 10;
+        ctx.strokeStyle = "rgba(37, 99, 235, 0.36)";
+        ctx.lineWidth = 16;
         ctx.setLineDash([12, 8]);
       } else if (i === nextIdx && !lastEvalResult) {
         // Gently highlight the NEXT stroke to write!
-        ctx.strokeStyle = "rgba(245, 158, 11, 0.42)";
-        ctx.lineWidth = 14;
+        ctx.strokeStyle = "rgba(245, 158, 11, 0.48)";
+        ctx.lineWidth = 22;
         ctx.setLineDash([]);
       } else {
-        ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
-        ctx.lineWidth = 12;
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.38)";
+        ctx.lineWidth = 19;
         ctx.setLineDash([]);
       }
       ctx.stroke();
@@ -1038,16 +1052,16 @@
       if (!highlightWrong && i === nextIdx && !lastEvalResult && st.length >= 2) {
         const p1 = st[st.length - 2];
         const p2 = st[st.length - 1];
-        const ang = Math.atan2((p2[1] - p1[1]) * sy, (p2[0] - p1[0]) * sx);
-        const ax = p2[0] * sx;
-        const ay = p2[1] * sy;
+        const ang = Math.atan2(p2[1] - p1[1], p2[0] - p1[0]);
+        const ax = p2[0];
+        const ay = p2[1];
         ctx.save();
         ctx.setLineDash([]);
-        ctx.fillStyle = "rgba(217, 119, 6, 0.72)";
+        ctx.fillStyle = "rgba(217, 119, 6, 0.82)";
         ctx.beginPath();
         ctx.moveTo(ax, ay);
-        ctx.lineTo(ax - 15 * Math.cos(ang - 0.5), ay - 15 * Math.sin(ang - 0.5));
-        ctx.lineTo(ax - 15 * Math.cos(ang + 0.5), ay - 15 * Math.sin(ang + 0.5));
+        ctx.lineTo(ax - 19 * Math.cos(ang - 0.5), ay - 19 * Math.sin(ang - 0.5));
+        ctx.lineTo(ax - 19 * Math.cos(ang + 0.5), ay - 19 * Math.sin(ang + 0.5));
         ctx.closePath();
         ctx.fill();
         ctx.restore();
@@ -1056,21 +1070,21 @@
 
     // Draw stroke-order start numbers (1, 2, 3...) in light blue/amber
     ctx.setLineDash([]);
-    ctx.font = 'bold 16px "Noto Sans JP", sans-serif';
+    ctx.font = 'bold 19px "Noto Sans JP", sans-serif';
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ref.forEach((st, i) => {
+    scaledRef.forEach((st, i) => {
       if (!st.length) return;
-      const x = st[0][0] * sx;
-      const y = st[0][1] * sy;
+      const x = st[0][0];
+      const y = st[0][1];
       ctx.beginPath();
-      ctx.arc(x, y, 11, 0, Math.PI * 2);
+      ctx.arc(x, y, 14, 0, Math.PI * 2);
       if (highlightWrong) {
-        ctx.fillStyle = "rgba(37, 99, 235, 0.78)";
+        ctx.fillStyle = "rgba(37, 99, 235, 0.82)";
       } else if (i === nextIdx && !lastEvalResult) {
-        ctx.fillStyle = "rgba(217, 119, 6, 0.92)";
+        ctx.fillStyle = "rgba(217, 119, 6, 0.94)";
       } else {
-        ctx.fillStyle = "rgba(100, 116, 139, 0.52)";
+        ctx.fillStyle = "rgba(100, 116, 139, 0.58)";
       }
       ctx.fill();
       ctx.fillStyle = "#ffffff";
@@ -1100,19 +1114,18 @@
     const ctx = guideCanvas.getContext("2d");
     const w = guideCanvas.width;
     const h = guideCanvas.height;
-    const sx = w / 1000;
-    const sy = h / 1000;
+    const scaledRef = fitRefToCanvas(ref, w, h);
 
     const msPerStroke = 650;
     const pauseMs = 180;
     const slotMs = msPerStroke + pauseMs;
-    const totalMs = ref.length * slotMs;
+    const totalMs = scaledRef.length * slotMs;
     const startTime = performance.now();
 
     const step = (now) => {
       if (!isAnimating) return;
       const elapsed = now - startTime;
-      const currentIdx = Math.min(ref.length - 1, Math.floor(elapsed / slotMs));
+      const currentIdx = Math.min(scaledRef.length - 1, Math.floor(elapsed / slotMs));
       const inSlot = elapsed - currentIdx * slotMs;
       const progress = Math.min(1, inSlot / msPerStroke);
 
@@ -1122,60 +1135,60 @@
       ctx.lineJoin = "round";
 
       // Faint full template
-      ref.forEach((st) => {
-        traceSmoothCurve(ctx, st, sx, sy);
+      scaledRef.forEach((st) => {
+        traceSmoothCurve(ctx, st, 1, 1);
         ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
-        ctx.lineWidth = 12;
+        ctx.lineWidth = 18;
         ctx.stroke();
       });
 
       // Completed strokes
       for (let i = 0; i < currentIdx; i++) {
-        traceSmoothCurve(ctx, ref[i], sx, sy);
+        traceSmoothCurve(ctx, scaledRef[i], 1, 1);
         ctx.strokeStyle = "#1d5b79";
-        ctx.lineWidth = 14;
+        ctx.lineWidth = 20;
         ctx.stroke();
       }
 
       // Active animating stroke
-      const activeSt = ref[currentIdx];
+      const activeSt = scaledRef[currentIdx];
       const exactPos = progress * (activeSt.length - 1);
       const maxSeg = Math.floor(exactPos);
       const frac = exactPos - maxSeg;
       ctx.beginPath();
-      ctx.moveTo(activeSt[0][0] * sx, activeSt[0][1] * sy);
+      ctx.moveTo(activeSt[0][0], activeSt[0][1]);
       for (let k = 1; k <= maxSeg; k++) {
-        ctx.lineTo(activeSt[k][0] * sx, activeSt[k][1] * sy);
+        ctx.lineTo(activeSt[k][0], activeSt[k][1]);
       }
-      let tipX = activeSt[maxSeg][0] * sx;
-      let tipY = activeSt[maxSeg][1] * sy;
+      let tipX = activeSt[maxSeg][0];
+      let tipY = activeSt[maxSeg][1];
       if (maxSeg < activeSt.length - 1) {
-        tipX = (activeSt[maxSeg][0] + (activeSt[maxSeg + 1][0] - activeSt[maxSeg][0]) * frac) * sx;
-        tipY = (activeSt[maxSeg][1] + (activeSt[maxSeg + 1][1] - activeSt[maxSeg][1]) * frac) * sy;
+        tipX = activeSt[maxSeg][0] + (activeSt[maxSeg + 1][0] - activeSt[maxSeg][0]) * frac;
+        tipY = activeSt[maxSeg][1] + (activeSt[maxSeg + 1][1] - activeSt[maxSeg][1]) * frac;
         ctx.lineTo(tipX, tipY);
       }
       ctx.strokeStyle = "#e11d48";
-      ctx.lineWidth = 16;
+      ctx.lineWidth = 22;
       ctx.stroke();
 
       // Moving brush dot
       ctx.beginPath();
-      ctx.arc(tipX, tipY, 10, 0, Math.PI * 2);
+      ctx.arc(tipX, tipY, 12, 0, Math.PI * 2);
       ctx.fillStyle = "#e11d48";
       ctx.fill();
 
       // Numbers for drawn strokes up to current
-      ctx.font = 'bold 17px "Noto Sans JP", sans-serif';
+      ctx.font = 'bold 19px "Noto Sans JP", sans-serif';
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       for (let i = 0; i <= currentIdx; i++) {
-        const p = ref[i][0];
+        const p = scaledRef[i][0];
         ctx.beginPath();
-        ctx.arc(p[0] * sx, p[1] * sy, 12, 0, Math.PI * 2);
+        ctx.arc(p[0], p[1], 14, 0, Math.PI * 2);
         ctx.fillStyle = i === currentIdx ? "#e11d48" : "#1d5b79";
         ctx.fill();
         ctx.fillStyle = "#ffffff";
-        ctx.fillText(String(i + 1), p[0] * sx, p[1] * sy + 0.5);
+        ctx.fillText(String(i + 1), p[0], p[1] + 0.5);
       }
       ctx.restore();
 
@@ -1318,7 +1331,7 @@
     const canvas = modalEl.querySelector('[data-wp="canvas"]');
     const ctx = canvas.getContext("2d");
     const it = items[idx];
-    const lineW = it && it.wide ? 11 : 14;
+    const lineW = it && it.wide ? 13 : 18;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.lineWidth = lineW;
     ctx.lineCap = "round";

@@ -227,7 +227,7 @@ function redrawTraceCanvas(canvas, evalRes = null) {
   const ctx = canvas.getContext("2d");
   const strokes = canvas._strokes || [];
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.lineWidth = 5;
+  ctx.lineWidth = 6.5;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
   strokes.forEach((st, i) => {
@@ -447,15 +447,19 @@ function renderKanaPracticeSection(wrap, sec) {
         </div>
       </div>
       <div class="tracing-row">
-        ${[true, true, false, false].map((hasGuide) => `
-          <div class="trace-box">
-            ${hasGuide ? `<span class="trace-guide${yClass}">${item.c}</span>` : ""}
-            <canvas class="trace-canvas" width="136" height="136"></canvas>
-          </div>
-        `).join("")}
-        <button type="button" class="trace-check-btn" data-role="check-inline">✓ 判定</button>
-        <button type="button" class="write-open-btn" data-role="open-pad">✍️ 大きく書く</button>
-        <button type="button" class="trace-clear-btn">けす</button>
+        <div class="trace-grid-2x2">
+          ${[true, true, false, false].map((hasGuide) => `
+            <div class="trace-box">
+              ${hasGuide ? `<span class="trace-guide${yClass}">${item.c}</span>` : ""}
+              <canvas class="trace-canvas" width="208" height="208"></canvas>
+            </div>
+          `).join("")}
+        </div>
+        <div class="trace-actions">
+          <button type="button" class="trace-check-btn" data-role="check-inline">✓ 判定</button>
+          <button type="button" class="write-open-btn" data-role="open-pad">✍️ 大きく書く</button>
+          <button type="button" class="trace-clear-btn">けす</button>
+        </div>
       </div>
       <div class="inline-trace-result hidden" data-role="inline-result"></div>
       <div class="mobile-write-footer">
@@ -791,7 +795,7 @@ function renderKanjiPracticeSection(wrap, sec) {
           ${[true, true, false, false, false].map((hasGuide) => `
             <div class="trace-box">
               ${hasGuide ? `<span class="trace-guide">${item.char}</span>` : ""}
-              <canvas class="trace-canvas" width="136" height="136"></canvas>
+              <canvas class="trace-canvas" width="208" height="208"></canvas>
             </div>
           `).join("")}
           <button type="button" class="trace-check-btn" data-role="check-inline">✓ 判定</button>
@@ -1121,13 +1125,14 @@ function renderImageRefSection(wrap, sec) {
     wrap.appendChild(h);
   }
   const pFile = String(sec.pdfPage || 1).padStart(3, "0");
+  const imgSrc = sec.image || `books/${state.bookId}/pages/p${pFile}.webp`;
   const fig = document.createElement("div");
-  fig.className = "inline-ref-img";
+  fig.className = `inline-ref-img${sec.wide ? " wide-map" : ""}`;
 
   if (Array.isArray(sec.hotspots) && sec.hotspots.length > 0) {
     const stage = document.createElement("div");
     stage.className = "hotspot-stage";
-    stage.innerHTML = `<img src="books/${state.bookId}/pages/p${pFile}.webp" alt="${sec.caption || "図版"}" />`;
+    stage.innerHTML = `<img src="${imgSrc}" alt="${sec.caption || "図版"}" />`;
     sec.hotspots.forEach((hs) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -1148,7 +1153,7 @@ function renderImageRefSection(wrap, sec) {
     });
     fig.appendChild(stage);
   } else {
-    fig.innerHTML = `<img src="books/${state.bookId}/pages/p${pFile}.webp" alt="${sec.caption || "図版"}" loading="lazy" />`;
+    fig.innerHTML = `<img src="${imgSrc}" alt="${sec.caption || "図版"}" loading="lazy" />`;
   }
 
   if (sec.caption) {

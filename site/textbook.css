@@ -316,6 +316,16 @@ rt {
   box-shadow: var(--shadow-sm);
 }
 
+.inline-ref-img.wide-map {
+  padding: 10px;
+}
+
+.inline-ref-img.wide-map img {
+  width: 100%;
+  max-height: none;
+  display: block;
+}
+
 .inline-ref-caption {
   margin: 8px 0 0;
   font-size: 13px;
