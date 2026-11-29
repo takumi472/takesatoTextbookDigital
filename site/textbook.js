@@ -165,7 +165,7 @@ function renderTOC() {
     btn.type = "button";
     btn.className = "toc-item";
     btn.dataset.idx = String(idx);
-    btn.innerHTML = `<span class="toc-pnum">${p.label}</span><span>${p.title}</span>`;
+    btn.innerHTML = `<span class="toc-pnum">${p.label}</span><span>${renderRubyHTML(p.title)}</span>`;
     btn.addEventListener("click", () => {
       goTo(idx);
       els.tocSidebar.classList.remove("open");
@@ -528,7 +528,7 @@ function renderVocabPracticeSection(wrap, sec) {
     if (sec.heading) {
       const h = document.createElement("h3");
       h.className = "tb-sec-heading";
-      h.textContent = sec.heading;
+      h.innerHTML = renderRubyHTML(sec.heading);
       wrap.appendChild(h);
     }
     const bar = document.createElement("div");
@@ -571,6 +571,26 @@ function renderVocabPracticeSection(wrap, sec) {
       if (sc) sc.textContent = `できた：${checkedSet.size} / ${words.length}`;
     };
 
+    const renderVocabVisual = (item, fallback) => {
+      if (item.thumb && item.thumb.img) {
+        const box = 72;
+        const zoom = item.thumb.zoom || 2.8;
+        const ratio = item.thumb.ratio || (1100 / 614);
+        const imgH = box * zoom;
+        const imgW = imgH * ratio;
+        const left = box / 2 - item.thumb.x * imgW;
+        const top = box / 2 - item.thumb.y * imgH;
+        const alt = stripRubyForSpeech(item.w);
+        return `
+          <div class="vocab-part-thumb" title="${alt}">
+            <img src="${item.thumb.img}" alt="${alt}" loading="lazy" style="width:${imgW.toFixed(1)}px;height:${imgH.toFixed(1)}px;left:${left.toFixed(1)}px;top:${top.toFixed(1)}px;" />
+            <span class="vocab-thumb-dot" aria-hidden="true"></span>
+          </div>
+        `;
+      }
+      return `<span class="vocab-icon">${item.icon || fallback}</span>`;
+    };
+
     words.forEach((item, wordIdx) => {
       const keyWord = stripRubyForSpeech(item.w);
       if (!testMode && onlyUnlearned && learnedSet.has(keyWord)) return;
@@ -581,7 +601,7 @@ function renderVocabPracticeSection(wrap, sec) {
         card.classList.toggle("is-learned", isLearned);
         card.innerHTML = `
           <div class="vocab-top">
-            <span class="vocab-icon">${item.icon || "📘"}</span>
+            ${renderVocabVisual(item, "📘")}
             <button type="button" class="speak-mini-btn">🔊 きく</button>
           </div>
           <div class="vocab-word">${renderRubyHTML(item.w)}</div>
@@ -613,7 +633,7 @@ function renderVocabPracticeSection(wrap, sec) {
         card.classList.toggle("checked-ok", isDone);
         card.innerHTML = `
           <div class="vocab-top">
-            <span class="vocab-icon">${item.icon || "🎧"}</span>
+            ${renderVocabVisual(item, "🎧")}
             <button type="button" class="speak-mini-btn">🔊 きく</button>
           </div>
           <div class="vocab-test-romaji">${item.r || item.mean || ""}</div>
@@ -735,7 +755,7 @@ function renderKanjiPracticeSection(wrap, sec) {
     if (sec.heading) {
       const h = document.createElement("h3");
       h.className = "tb-sec-heading";
-      h.textContent = sec.heading;
+      h.innerHTML = renderRubyHTML(sec.heading);
       wrap.appendChild(h);
     }
 
@@ -944,7 +964,7 @@ function renderTableSection(wrap, sec) {
   if (sec.heading) {
     const h = document.createElement("h3");
     h.className = "tb-sec-heading";
-    h.innerHTML = renderRubyHTML(sec.heading);
+    h.innerHTML = `<span>${renderRubyHTML(sec.heading)}</span>`;
     wrap.appendChild(h);
   }
   const tWrap = document.createElement("div");
@@ -1121,7 +1141,7 @@ function renderImageRefSection(wrap, sec) {
   if (sec.heading) {
     const h = document.createElement("h3");
     h.className = "tb-sec-heading";
-    h.innerHTML = renderRubyHTML(sec.heading);
+    h.innerHTML = `<span>${renderRubyHTML(sec.heading)}</span>`;
     wrap.appendChild(h);
   }
   const pFile = String(sec.pdfPage || 1).padStart(3, "0");
