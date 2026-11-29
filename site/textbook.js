@@ -573,17 +573,16 @@ function renderVocabPracticeSection(wrap, sec) {
 
     const renderVocabVisual = (item, fallback) => {
       if (item.thumb && item.thumb.img) {
-        const box = 72;
         const zoom = item.thumb.zoom || 2.8;
         const ratio = item.thumb.ratio || (1100 / 614);
-        const imgH = box * zoom;
+        const imgH = zoom * 100;
         const imgW = imgH * ratio;
-        const left = box / 2 - item.thumb.x * imgW;
-        const top = box / 2 - item.thumb.y * imgH;
+        const left = 50 - item.thumb.x * imgW;
+        const top = 50 - item.thumb.y * imgH;
         const alt = stripRubyForSpeech(item.w);
         return `
           <div class="vocab-part-thumb" title="${alt}">
-            <img src="${item.thumb.img}" alt="${alt}" loading="lazy" style="width:${imgW.toFixed(1)}px;height:${imgH.toFixed(1)}px;left:${left.toFixed(1)}px;top:${top.toFixed(1)}px;" />
+            <img src="${item.thumb.img}" alt="${alt}" loading="lazy" style="width:${imgW.toFixed(1)}%;height:${imgH.toFixed(1)}%;left:${left.toFixed(1)}%;top:${top.toFixed(1)}%;" />
             <span class="vocab-thumb-dot" aria-hidden="true"></span>
           </div>
         `;
@@ -972,8 +971,20 @@ function renderTableSection(wrap, sec) {
   const table = document.createElement("table");
   table.className = "tb-table";
   if (sec.headers && sec.headers.length) {
+    const firstPlain = stripRubyForSpeech(sec.headers[0] || "").trim();
+    if (/^(かず|番号|ばんごう|回|かい|数字|すうじ)$/.test(firstPlain)) {
+      table.classList.add("has-narrow-col1");
+    }
+    if (sec.headers.length >= 5) {
+      table.classList.add("cols-many");
+    }
+    const formatHeader = (h) => {
+      const html = renderRubyHTML(h);
+      // Put parenthetical subtitle like （〜枚） onto its own clean line on mobile
+      return html.replace(/（([^（）]+)）$/g, '<span class="th-sub">（$1）</span>');
+    };
     const thead = document.createElement("thead");
-    thead.innerHTML = `<tr>${sec.headers.map((h) => `<th>${renderRubyHTML(h)}</th>`).join("")}</tr>`;
+    thead.innerHTML = `<tr>${sec.headers.map((h) => `<th>${formatHeader(h)}</th>`).join("")}</tr>`;
     table.appendChild(thead);
   }
   const tbody = document.createElement("tbody");

@@ -458,6 +458,33 @@ h3.tb-sec-heading {
 
 /* ==================== MOBILE PORTRAIT & LANDSCAPE ==================== */
 @media (max-width: 640px) {
+  .tb-section {
+    margin-bottom: 20px;
+  }
+  h3.tb-sec-heading,
+  .tb-sec-heading {
+    font-size: 15.5px;
+    line-height: 1.9;
+    margin-bottom: 10px;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .inline-ref-img {
+    padding: 8px;
+    border-radius: 10px;
+  }
+  .inline-ref-img.wide-map {
+    padding: 4px;
+  }
+  .inline-ref-caption {
+    font-size: 11.5px;
+    line-height: 1.7;
+  }
+  .vocab-part-thumb {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+  }
   .kanji-top {
     gap: 12px;
     padding: 12px;
@@ -478,8 +505,8 @@ h3.tb-sec-heading {
     gap: 8px;
   }
   .dialogue-text, .reading-para p {
-    font-size: 16px;
-    line-height: 1.85;
+    font-size: 15.5px;
+    line-height: 1.95;
   }
   .fill-row {
     flex-direction: column;
@@ -489,11 +516,77 @@ h3.tb-sec-heading {
     width: 100%;
     min-width: 0;
   }
+  .tb-table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+  }
   .tb-table {
-    font-size: 13px;
+    font-size: 12.5px;
+    width: 100%;
+    table-layout: auto;
+    border-collapse: collapse;
+  }
+  .tb-table.cols-many {
+    table-layout: fixed;
+    font-size: 11.5px;
   }
   .tb-table th, .tb-table td {
-    padding: 7px 8px;
+    padding: 6px 4px;
+    line-height: 1.75;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    border: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .tb-table th {
+    font-size: 11px;
+    line-height: 1.55;
+    text-align: center;
+    padding: 6px 3px;
+  }
+  .tb-table th .th-sub {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 600;
+    margin-top: 2px;
+    opacity: 0.9;
+  }
+  .tb-table.has-narrow-col1 th:first-child,
+  .tb-table.has-narrow-col1 td:first-child {
+    width: 36px;
+    text-align: center;
+    padding: 6px 2px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .tb-table.cols-many td {
+    text-align: center;
+  }
+  .tb-table.cols-many td ruby rt {
+    font-size: 8.5px;
+  }
+  .speak-cell-btn {
+    padding: 1px 0;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    text-align: inherit;
+    width: 100%;
+  }
+  .staff-note, .grammar-box {
+    padding: 12px 12px;
+  }
+  .staff-note h3, .grammar-box h3 {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+  .rule-list {
+    padding-left: 18px;
+    font-size: 13.5px;
+    line-height: 1.9;
   }
 }
 
