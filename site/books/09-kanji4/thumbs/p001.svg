@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 452" width="320" height="452">
+  <rect width="320" height="452" fill="#ffffff" />
+  <rect x="12" y="12" width="296" height="428" rx="8" fill="none" stroke="#e2e8f0" stroke-width="1.5" />
+  <g font-family="'Hiragino Mincho ProN', 'YuMincho', 'Noto Serif JP', 'Noto Sans JP', serif">
+  <text x="160" y="64" font-size="21" font-weight="700" fill="#0f172a" text-anchor="middle" letter-spacing="3">はじめてのかんじ</text>
+  </g>
+  <rect x="64" y="96" width="192" height="24" rx="12" fill="#e0e7ff" />
+  <text x="160" y="112" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" font-size="12" font-weight="700" fill="#3730a3" text-anchor="middle">その4・JLPT N4（151〜200）</text>
+  <line x1="36" y1="128" x2="284" y2="128" stroke="#e2e8f0" stroke-width="1" />
+  <g font-family="'Hiragino Mincho ProN', 'YuMincho', 'Noto Serif JP', 'Noto Sans JP', serif">
+  <text x="36" y="148" font-size="11" fill="#64748b" text-anchor="end">1</text>
+  <text x="68" y="148" font-size="16" fill="#0f172a" text-anchor="middle">英</text>
+  <text x="114" y="148" font-size="16" fill="#0f172a" text-anchor="middle">漢</text>
+  <text x="160" y="148" font-size="16" fill="#0f172a" text-anchor="middle">字</text>
+  <text x="206" y="148" font-size="16" fill="#0f172a" text-anchor="middle">文</text>
+  <text x="252" y="148" font-size="16" fill="#0f172a" text-anchor="middle">図</text>
+  <text x="36" y="173" font-size="11" fill="#64748b" text-anchor="end">2</text>
+  <text x="68" y="173" font-size="16" fill="#0f172a" text-anchor="middle">館</text>
+  <text x="114" y="173" font-size="16" fill="#0f172a" text-anchor="middle">教</text>
+  <text x="160" y="173" font-size="16" fill="#0f172a" text-anchor="middle">室</text>
+  <text x="206" y="173" font-size="16" fill="#0f172a" text-anchor="middle">習</text>
+  <text x="252" y="173" font-size="16" fill="#0f172a" text-anchor="middle">勉</text>
+  <text x="36" y="198" font-size="11" fill="#64748b" text-anchor="end">3</text>
+  <text x="68" y="198" font-size="16" fill="#0f172a" text-anchor="middle">強</text>
+  <text x="114" y="198" font-size="16" fill="#0f172a" text-anchor="middle">試</text>
+  <text x="160" y="198" font-size="16" fill="#0f172a" text-anchor="middle">験</text>
+  <text x="206" y="198" font-size="16" fill="#0f172a" text-anchor="middle">質</text>
+  <text x="252" y="198" font-size="16" fill="#0f172a" text-anchor="middle">問</text>
+  <text x="36" y="223" font-size="11" fill="#64748b" text-anchor="end">4</text>
+  <text x="68" y="223" font-size="16" fill="#0f172a" text-anchor="middle">題</text>
+  <text x="114" y="223" font-size="16" fill="#0f172a" text-anchor="middle">答</text>
+  <text x="160" y="223" font-size="16" fill="#0f172a" text-anchor="middle">意</text>
+  <text x="206" y="223" font-size="16" fill="#0f172a" text-anchor="middle">味</text>
+  <text x="252" y="223" font-size="16" fill="#0f172a" text-anchor="middle">考</text>
+  <text x="36" y="248" font-size="11" fill="#64748b" text-anchor="end">5</text>
+  <text x="68" y="248" font-size="16" fill="#0f172a" text-anchor="middle">思</text>
+  <text x="114" y="248" font-size="16" fill="#0f172a" text-anchor="middle">知</text>
+  <text x="160" y="248" font-size="16" fill="#0f172a" text-anchor="middle">研</text>
+  <text x="206" y="248" font-size="16" fill="#0f172a" text-anchor="middle">究</text>
+  <text x="252" y="248" font-size="16" fill="#0f172a" text-anchor="middle">計</text>
+  <text x="36" y="273" font-size="11" fill="#64748b" text-anchor="end">6</text>
+  <text x="68" y="273" font-size="16" fill="#0f172a" text-anchor="middle">画</text>
+  <text x="114" y="273" font-size="16" fill="#0f172a" text-anchor="middle">写</text>
+  <text x="160" y="273" font-size="16" fill="#0f172a" text-anchor="middle">真</text>
+  <text x="206" y="273" font-size="16" fill="#0f172a" text-anchor="middle">紙</text>
+  <text x="252" y="273" font-size="16" fill="#0f172a" text-anchor="middle">映</text>
+  <text x="36" y="298" font-size="11" fill="#64748b" text-anchor="end">7</text>
+  <text x="68" y="298" font-size="16" fill="#0f172a" text-anchor="middle">歌</text>
+  <text x="114" y="298" font-size="16" fill="#0f172a" text-anchor="middle">楽</text>
+  <text x="160" y="298" font-size="16" fill="#0f172a" text-anchor="middle">仕</text>
+  <text x="206" y="298" font-size="16" fill="#0f172a" text-anchor="middle">事</text>
+  <text x="252" y="298" font-size="16" fill="#0f172a" text-anchor="middle">業</text>
+  <text x="36" y="323" font-size="11" fill="#64748b" text-anchor="end">8</text>
+  <text x="68" y="323" font-size="16" fill="#0f172a" text-anchor="middle">働</text>
+  <text x="114" y="323" font-size="16" fill="#0f172a" text-anchor="middle">医</text>
+  <text x="160" y="323" font-size="16" fill="#0f172a" text-anchor="middle">病</text>
+  <text x="206" y="323" font-size="16" fill="#0f172a" text-anchor="middle">院</text>
+  <text x="252" y="323" font-size="16" fill="#0f172a" text-anchor="middle">薬</text>
+  <text x="36" y="348" font-size="11" fill="#64748b" text-anchor="end">9</text>
+  <text x="68" y="348" font-size="16" fill="#0f172a" text-anchor="middle">町</text>
+  <text x="114" y="348" font-size="16" fill="#0f172a" text-anchor="middle">村</text>
+  <text x="160" y="348" font-size="16" fill="#0f172a" text-anchor="middle">市</text>
+  <text x="206" y="348" font-size="16" fill="#0f172a" text-anchor="middle">区</text>
+  <text x="252" y="348" font-size="16" fill="#0f172a" text-anchor="middle">都</text>
+  <text x="36" y="373" font-size="11" fill="#64748b" text-anchor="end">10</text>
+  <text x="68" y="373" font-size="16" fill="#0f172a" text-anchor="middle">県</text>
+  <text x="114" y="373" font-size="16" fill="#0f172a" text-anchor="middle">京</text>
+  <text x="160" y="373" font-size="16" fill="#0f172a" text-anchor="middle">界</text>
+  <text x="206" y="373" font-size="16" fill="#0f172a" text-anchor="middle">地</text>
+  <text x="252" y="373" font-size="16" fill="#0f172a" text-anchor="middle">場</text>
+  </g>
+  <line x1="36" y1="398" x2="284" y2="398" stroke="#e2e8f0" stroke-width="1" />
+  <text x="160" y="420" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">全50字・書き順・音声・読み方テスト付き</text>
+</svg>

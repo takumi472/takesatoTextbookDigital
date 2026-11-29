@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 452" width="320" height="452">
+  <rect width="320" height="452" fill="#ffffff" />
+  <rect x="12" y="12" width="296" height="428" rx="8" fill="none" stroke="#e2e8f0" stroke-width="1.5" />
+  <g font-family="'Hiragino Mincho ProN', 'YuMincho', 'Noto Serif JP', 'Noto Sans JP', serif">
+  <text x="160" y="64" font-size="21" font-weight="700" fill="#0f172a" text-anchor="middle" letter-spacing="3">はじめてのかんじ</text>
+  </g>
+  <rect x="64" y="96" width="192" height="24" rx="12" fill="#dbeafe" />
+  <text x="160" y="112" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">その2・JLPT N5（51〜100）</text>
+  <line x1="36" y1="128" x2="284" y2="128" stroke="#e2e8f0" stroke-width="1" />
+  <g font-family="'Hiragino Mincho ProN', 'YuMincho', 'Noto Serif JP', 'Noto Sans JP', serif">
+  <text x="36" y="148" font-size="11" fill="#64748b" text-anchor="end">1</text>
+  <text x="68" y="148" font-size="16" fill="#0f172a" text-anchor="middle">学</text>
+  <text x="114" y="148" font-size="16" fill="#0f172a" text-anchor="middle">校</text>
+  <text x="160" y="148" font-size="16" fill="#0f172a" text-anchor="middle">本</text>
+  <text x="206" y="148" font-size="16" fill="#0f172a" text-anchor="middle">語</text>
+  <text x="252" y="148" font-size="16" fill="#0f172a" text-anchor="middle">何</text>
+  <text x="36" y="173" font-size="11" fill="#64748b" text-anchor="end">2</text>
+  <text x="68" y="173" font-size="16" fill="#0f172a" text-anchor="middle">山</text>
+  <text x="114" y="173" font-size="16" fill="#0f172a" text-anchor="middle">川</text>
+  <text x="160" y="173" font-size="16" fill="#0f172a" text-anchor="middle">天</text>
+  <text x="206" y="173" font-size="16" fill="#0f172a" text-anchor="middle">気</text>
+  <text x="252" y="173" font-size="16" fill="#0f172a" text-anchor="middle">雨</text>
+  <text x="36" y="198" font-size="11" fill="#64748b" text-anchor="end">3</text>
+  <text x="68" y="198" font-size="16" fill="#0f172a" text-anchor="middle">空</text>
+  <text x="114" y="198" font-size="16" fill="#0f172a" text-anchor="middle">花</text>
+  <text x="160" y="198" font-size="16" fill="#0f172a" text-anchor="middle">魚</text>
+  <text x="206" y="198" font-size="16" fill="#0f172a" text-anchor="middle">電</text>
+  <text x="252" y="198" font-size="16" fill="#0f172a" text-anchor="middle">車</text>
+  <text x="36" y="223" font-size="11" fill="#64748b" text-anchor="end">4</text>
+  <text x="68" y="223" font-size="16" fill="#0f172a" text-anchor="middle">国</text>
+  <text x="114" y="223" font-size="16" fill="#0f172a" text-anchor="middle">駅</text>
+  <text x="160" y="223" font-size="16" fill="#0f172a" text-anchor="middle">社</text>
+  <text x="206" y="223" font-size="16" fill="#0f172a" text-anchor="middle">店</text>
+  <text x="252" y="223" font-size="16" fill="#0f172a" text-anchor="middle">道</text>
+  <text x="36" y="248" font-size="11" fill="#64748b" text-anchor="end">5</text>
+  <text x="68" y="248" font-size="16" fill="#0f172a" text-anchor="middle">行</text>
+  <text x="114" y="248" font-size="16" fill="#0f172a" text-anchor="middle">来</text>
+  <text x="160" y="248" font-size="16" fill="#0f172a" text-anchor="middle">入</text>
+  <text x="206" y="248" font-size="16" fill="#0f172a" text-anchor="middle">出</text>
+  <text x="252" y="248" font-size="16" fill="#0f172a" text-anchor="middle">立</text>
+  <text x="36" y="273" font-size="11" fill="#64748b" text-anchor="end">6</text>
+  <text x="68" y="273" font-size="16" fill="#0f172a" text-anchor="middle">見</text>
+  <text x="114" y="273" font-size="16" fill="#0f172a" text-anchor="middle">聞</text>
+  <text x="160" y="273" font-size="16" fill="#0f172a" text-anchor="middle">話</text>
+  <text x="206" y="273" font-size="16" fill="#0f172a" text-anchor="middle">読</text>
+  <text x="252" y="273" font-size="16" fill="#0f172a" text-anchor="middle">書</text>
+  <text x="36" y="298" font-size="11" fill="#64748b" text-anchor="end">7</text>
+  <text x="68" y="298" font-size="16" fill="#0f172a" text-anchor="middle">食</text>
+  <text x="114" y="298" font-size="16" fill="#0f172a" text-anchor="middle">飲</text>
+  <text x="160" y="298" font-size="16" fill="#0f172a" text-anchor="middle">買</text>
+  <text x="206" y="298" font-size="16" fill="#0f172a" text-anchor="middle">会</text>
+  <text x="252" y="298" font-size="16" fill="#0f172a" text-anchor="middle">休</text>
+  <text x="36" y="323" font-size="11" fill="#64748b" text-anchor="end">8</text>
+  <text x="68" y="323" font-size="16" fill="#0f172a" text-anchor="middle">大</text>
+  <text x="114" y="323" font-size="16" fill="#0f172a" text-anchor="middle">小</text>
+  <text x="160" y="323" font-size="16" fill="#0f172a" text-anchor="middle">高</text>
+  <text x="206" y="323" font-size="16" fill="#0f172a" text-anchor="middle">安</text>
+  <text x="252" y="323" font-size="16" fill="#0f172a" text-anchor="middle">長</text>
+  <text x="36" y="348" font-size="11" fill="#64748b" text-anchor="end">9</text>
+  <text x="68" y="348" font-size="16" fill="#0f172a" text-anchor="middle">新</text>
+  <text x="114" y="348" font-size="16" fill="#0f172a" text-anchor="middle">古</text>
+  <text x="160" y="348" font-size="16" fill="#0f172a" text-anchor="middle">多</text>
+  <text x="206" y="348" font-size="16" fill="#0f172a" text-anchor="middle">少</text>
+  <text x="252" y="348" font-size="16" fill="#0f172a" text-anchor="middle">白</text>
+  <text x="36" y="373" font-size="11" fill="#64748b" text-anchor="end">10</text>
+  <text x="68" y="373" font-size="16" fill="#0f172a" text-anchor="middle">毎</text>
+  <text x="114" y="373" font-size="16" fill="#0f172a" text-anchor="middle">週</text>
+  <text x="160" y="373" font-size="16" fill="#0f172a" text-anchor="middle">口</text>
+  <text x="206" y="373" font-size="16" fill="#0f172a" text-anchor="middle">目</text>
+  <text x="252" y="373" font-size="16" fill="#0f172a" text-anchor="middle">手</text>
+  </g>
+  <line x1="36" y1="398" x2="284" y2="398" stroke="#e2e8f0" stroke-width="1" />
+  <text x="160" y="420" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">全50字・書き順・音声・読み方テスト付き</text>
+</svg>

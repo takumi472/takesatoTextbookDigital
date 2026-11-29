@@ -223,13 +223,43 @@ function renderPage(idx) {
 }
 
 // ==================== SECTION RENDERERS ====================
-function setupTraceCanvas(canvas) {
+function redrawTraceCanvas(canvas, evalRes = null) {
   const ctx = canvas.getContext("2d");
-  ctx.strokeStyle = "#1d5b79";
+  const strokes = canvas._strokes || [];
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.lineWidth = 5;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
+  strokes.forEach((st, i) => {
+    if (!st.length) return;
+    let color = "#1d5b79";
+    if (evalRes && evalRes.strokeResults && evalRes.strokeResults[i]) {
+      const s = evalRes.strokeResults[i].status;
+      color = s === "ok" ? "#15803d" : s === "wrong_order" || s === "reversed" ? "#d97706" : "#dc2626";
+    }
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    if (st.length === 1) {
+      ctx.arc(st[0].x, st[0].y, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.moveTo(st[0].x, st[0].y);
+      for (let k = 1; k < st.length; k++) ctx.lineTo(st[k].x, st[k].y);
+      ctx.stroke();
+    }
+  });
+}
+
+function clearTraceCanvas(canvas) {
+  canvas._strokes = [];
+  canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function setupTraceCanvas(canvas, onDraw) {
+  canvas._strokes = [];
   let drawing = false;
+  let currentStroke = null;
   const pos = (e) => {
     const r = canvas.getBoundingClientRect();
     return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
@@ -239,18 +269,58 @@ function setupTraceCanvas(canvas) {
     canvas.setPointerCapture(e.pointerId);
     drawing = true;
     const p = pos(e);
-    ctx.beginPath();
-    ctx.moveTo(p.x, p.y);
+    currentStroke = [p];
+    canvas._strokes.push(currentStroke);
+    if (onDraw) onDraw(canvas);
+    redrawTraceCanvas(canvas, null);
   });
   canvas.addEventListener("pointermove", (e) => {
-    if (!drawing) return;
+    if (!drawing || !currentStroke) return;
     e.preventDefault();
-    const p = pos(e);
-    ctx.lineTo(p.x, p.y);
-    ctx.stroke();
+    currentStroke.push(pos(e));
+    redrawTraceCanvas(canvas, null);
   });
-  canvas.addEventListener("pointerup", () => (drawing = false));
-  canvas.addEventListener("pointercancel", () => (drawing = false));
+  const end = () => {
+    drawing = false;
+    currentStroke = null;
+  };
+  canvas.addEventListener("pointerup", end);
+  canvas.addEventListener("pointercancel", end);
+}
+
+async function runInlineTraceCheck(canvases, getActiveCanvas, targetChar, expectedStrokes, msgEl, speakText) {
+  if (!window.evaluateHandwritingCanvas) return;
+  if (window.loadStrokeOrderData) await window.loadStrokeOrderData();
+
+  let targetCv = getActiveCanvas();
+  if (!targetCv || !targetCv._strokes || targetCv._strokes.length === 0) {
+    // Fallback: pick the last box that has strokes
+    const drawn = Array.from(canvases).filter((cv) => cv._strokes && cv._strokes.length > 0);
+    targetCv = drawn.length > 0 ? drawn[drawn.length - 1] : canvases[0];
+  }
+  const strokeList = targetCv._strokes || [];
+  const res = window.evaluateHandwritingCanvas(targetCv, targetChar, false, {
+    expectedStrokes,
+    drawnStrokes: strokeList.length,
+    strokeList,
+  });
+  redrawTraceCanvas(targetCv, res);
+
+  msgEl.className = `inline-trace-result is-${res.status}`;
+  if (res.status === "empty" || typeof res.orderOk !== "boolean") {
+    msgEl.textContent = res.message;
+  } else {
+    const badges = [
+      `<span class="it-badge ${res.charOk ? "ok" : "ng"}">${res.charOk ? "⭕" : "❌"}文字</span>`,
+      `<span class="it-badge ${res.countOk ? "ok" : "ng"}">${res.countOk ? "⭕" : "❌"}${res.drawnCount}/${res.expectedCount}画</span>`,
+      `<span class="it-badge ${res.orderOk ? "ok" : "ng"}">${res.orderOk ? "⭕" : "❌"}書き順</span>`,
+    ].join("");
+    const hintText = res.hints && res.hints.length ? ` <span class="it-hint">${res.hints.join(" ／ ")}</span>` : "";
+    msgEl.innerHTML = `<span class="it-title">${res.message}</span><span class="it-badges">${badges}</span>${hintText}`;
+  }
+  if (res.passed && speakText) {
+    speakJa(speakText);
+  }
 }
 
 function renderTextSection(wrap, sec) {
@@ -383,9 +453,11 @@ function renderKanaPracticeSection(wrap, sec) {
             <canvas class="trace-canvas" width="136" height="136"></canvas>
           </div>
         `).join("")}
+        <button type="button" class="trace-check-btn" data-role="check-inline">✓ 判定</button>
         <button type="button" class="write-open-btn" data-role="open-pad">✍️ 大きく書く</button>
         <button type="button" class="trace-clear-btn">けす</button>
       </div>
+      <div class="inline-trace-result hidden" data-role="inline-result"></div>
       <div class="mobile-write-footer">
         <button type="button" class="write-open-btn" data-role="open-pad-mobile">✍️ 「${item.c}」を大きく書く練習</button>
       </div>
@@ -401,9 +473,21 @@ function renderKanaPracticeSection(wrap, sec) {
     card.querySelector('[data-role="open-pad-mobile"]').addEventListener("click", openThisPad);
 
     const canvases = card.querySelectorAll(".trace-canvas");
-    canvases.forEach(setupTraceCanvas);
+    const resultEl = card.querySelector('[data-role="inline-result"]');
+    let activeCanvas = null;
+    canvases.forEach((cv) =>
+      setupTraceCanvas(cv, (c) => {
+        activeCanvas = c;
+        resultEl.className = "inline-trace-result hidden";
+      })
+    );
+    card.querySelector('[data-role="check-inline"]').addEventListener("click", () => {
+      runInlineTraceCheck(canvases, () => activeCanvas, item.c, stCount, resultEl, item.c);
+    });
     card.querySelector(".trace-clear-btn").addEventListener("click", () => {
-      canvases.forEach((cv) => cv.getContext("2d").clearRect(0, 0, cv.width, cv.height));
+      canvases.forEach(clearTraceCanvas);
+      activeCanvas = null;
+      resultEl.className = "inline-trace-result hidden";
     });
     list.appendChild(card);
   });
@@ -710,9 +794,11 @@ function renderKanjiPracticeSection(wrap, sec) {
               <canvas class="trace-canvas" width="136" height="136"></canvas>
             </div>
           `).join("")}
-          <button type="button" class="write-open-btn" data-role="open-pad">✍️ 大きく書く・判定</button>
+          <button type="button" class="trace-check-btn" data-role="check-inline">✓ 判定</button>
+          <button type="button" class="write-open-btn" data-role="open-pad">✍️ 大きく書く・書き順</button>
           <button type="button" class="trace-clear-btn">けす</button>
         </div>
+        <div class="inline-trace-result hidden" data-role="inline-result"></div>
         <div class="mobile-write-footer">
           <button type="button" class="write-open-btn" data-role="open-pad-mobile">✍️ 「${item.char}」を大きく書く・書き順チェック</button>
         </div>
@@ -734,9 +820,21 @@ function renderKanjiPracticeSection(wrap, sec) {
       });
 
       const canvases = card.querySelectorAll(".trace-canvas");
-      canvases.forEach(setupTraceCanvas);
+      const resultEl = card.querySelector('[data-role="inline-result"]');
+      let activeCanvas = null;
+      canvases.forEach((cv) =>
+        setupTraceCanvas(cv, (c) => {
+          activeCanvas = c;
+          resultEl.className = "inline-trace-result hidden";
+        })
+      );
+      card.querySelector('[data-role="check-inline"]').addEventListener("click", () => {
+        runInlineTraceCheck(canvases, () => activeCanvas, item.char, item.strokes || null, resultEl, speakSample);
+      });
       card.querySelector(".trace-clear-btn").addEventListener("click", () => {
-        canvases.forEach((cv) => cv.getContext("2d").clearRect(0, 0, cv.width, cv.height));
+        canvases.forEach(clearTraceCanvas);
+        activeCanvas = null;
+        resultEl.className = "inline-trace-result hidden";
       });
       list.appendChild(card);
     });

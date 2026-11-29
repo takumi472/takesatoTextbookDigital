@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 452" width="320" height="452">
+  <rect width="320" height="452" fill="#ffffff" />
+  <rect x="12" y="12" width="296" height="428" rx="8" fill="none" stroke="#e2e8f0" stroke-width="1.5" />
+  <g font-family="'Hiragino Mincho ProN', 'YuMincho', 'Noto Serif JP', 'Noto Sans JP', serif">
+  <rect x="44" y="34" width="232" height="52" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6,3,2,3" />
+  <text x="160" y="68" font-size="23" font-weight="700" fill="#0f172a" text-anchor="middle">かんじ 1</text>
+  </g>
+  <rect x="64" y="96" width="192" height="24" rx="12" fill="#dbeafe" />
+  <text x="160" y="112" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">JLPT N5（1〜50）</text>
+  <line x1="36" y1="128" x2="284" y2="128" stroke="#e2e8f0" stroke-width="1" />
+  <g font-family="'Hiragino Mincho ProN', 'YuMincho', 'Noto Serif JP', 'Noto Sans JP', serif">
+  <text x="36" y="148" font-size="11" fill="#64748b" text-anchor="end">1</text>
+  <text x="68" y="148" font-size="16" fill="#0f172a" text-anchor="middle">一</text>
+  <text x="114" y="148" font-size="16" fill="#0f172a" text-anchor="middle">二</text>
+  <text x="160" y="148" font-size="16" fill="#0f172a" text-anchor="middle">三</text>
+  <text x="206" y="148" font-size="16" fill="#0f172a" text-anchor="middle">四</text>
+  <text x="252" y="148" font-size="16" fill="#0f172a" text-anchor="middle">五</text>
+  <text x="36" y="173" font-size="11" fill="#64748b" text-anchor="end">2</text>
+  <text x="68" y="173" font-size="16" fill="#0f172a" text-anchor="middle">六</text>
+  <text x="114" y="173" font-size="16" fill="#0f172a" text-anchor="middle">七</text>
+  <text x="160" y="173" font-size="16" fill="#0f172a" text-anchor="middle">八</text>
+  <text x="206" y="173" font-size="16" fill="#0f172a" text-anchor="middle">九</text>
+  <text x="252" y="173" font-size="16" fill="#0f172a" text-anchor="middle">十</text>
+  <text x="36" y="198" font-size="11" fill="#64748b" text-anchor="end">3</text>
+  <text x="68" y="198" font-size="16" fill="#0f172a" text-anchor="middle">百</text>
+  <text x="114" y="198" font-size="16" fill="#0f172a" text-anchor="middle">千</text>
+  <text x="160" y="198" font-size="16" fill="#0f172a" text-anchor="middle">万</text>
+  <text x="206" y="198" font-size="16" fill="#0f172a" text-anchor="middle">円</text>
+  <text x="252" y="198" font-size="16" fill="#0f172a" text-anchor="middle">半</text>
+  <text x="36" y="223" font-size="11" fill="#64748b" text-anchor="end">4</text>
+  <text x="68" y="223" font-size="16" fill="#0f172a" text-anchor="middle">日</text>
+  <text x="114" y="223" font-size="16" fill="#0f172a" text-anchor="middle">月</text>
+  <text x="160" y="223" font-size="16" fill="#0f172a" text-anchor="middle">火</text>
+  <text x="206" y="223" font-size="16" fill="#0f172a" text-anchor="middle">水</text>
+  <text x="252" y="223" font-size="16" fill="#0f172a" text-anchor="middle">木</text>
+  <text x="36" y="248" font-size="11" fill="#64748b" text-anchor="end">5</text>
+  <text x="68" y="248" font-size="16" fill="#0f172a" text-anchor="middle">金</text>
+  <text x="114" y="248" font-size="16" fill="#0f172a" text-anchor="middle">土</text>
+  <text x="160" y="248" font-size="16" fill="#0f172a" text-anchor="middle">年</text>
+  <text x="206" y="248" font-size="16" fill="#0f172a" text-anchor="middle">時</text>
+  <text x="252" y="248" font-size="16" fill="#0f172a" text-anchor="middle">分</text>
+  <text x="36" y="273" font-size="11" fill="#64748b" text-anchor="end">6</text>
+  <text x="68" y="273" font-size="16" fill="#0f172a" text-anchor="middle">今</text>
+  <text x="114" y="273" font-size="16" fill="#0f172a" text-anchor="middle">午</text>
+  <text x="160" y="273" font-size="16" fill="#0f172a" text-anchor="middle">前</text>
+  <text x="206" y="273" font-size="16" fill="#0f172a" text-anchor="middle">後</text>
+  <text x="252" y="273" font-size="16" fill="#0f172a" text-anchor="middle">間</text>
+  <text x="36" y="298" font-size="11" fill="#64748b" text-anchor="end">7</text>
+  <text x="68" y="298" font-size="16" fill="#0f172a" text-anchor="middle">東</text>
+  <text x="114" y="298" font-size="16" fill="#0f172a" text-anchor="middle">西</text>
+  <text x="160" y="298" font-size="16" fill="#0f172a" text-anchor="middle">南</text>
+  <text x="206" y="298" font-size="16" fill="#0f172a" text-anchor="middle">北</text>
+  <text x="252" y="298" font-size="16" fill="#0f172a" text-anchor="middle">中</text>
+  <text x="36" y="323" font-size="11" fill="#64748b" text-anchor="end">8</text>
+  <text x="68" y="323" font-size="16" fill="#0f172a" text-anchor="middle">上</text>
+  <text x="114" y="323" font-size="16" fill="#0f172a" text-anchor="middle">下</text>
+  <text x="160" y="323" font-size="16" fill="#0f172a" text-anchor="middle">左</text>
+  <text x="206" y="323" font-size="16" fill="#0f172a" text-anchor="middle">右</text>
+  <text x="252" y="323" font-size="16" fill="#0f172a" text-anchor="middle">外</text>
+  <text x="36" y="348" font-size="11" fill="#64748b" text-anchor="end">9</text>
+  <text x="68" y="348" font-size="16" fill="#0f172a" text-anchor="middle">人</text>
+  <text x="114" y="348" font-size="16" fill="#0f172a" text-anchor="middle">男</text>
+  <text x="160" y="348" font-size="16" fill="#0f172a" text-anchor="middle">女</text>
+  <text x="206" y="348" font-size="16" fill="#0f172a" text-anchor="middle">子</text>
+  <text x="252" y="348" font-size="16" fill="#0f172a" text-anchor="middle">父</text>
+  <text x="36" y="373" font-size="11" fill="#64748b" text-anchor="end">10</text>
+  <text x="68" y="373" font-size="16" fill="#0f172a" text-anchor="middle">母</text>
+  <text x="114" y="373" font-size="16" fill="#0f172a" text-anchor="middle">友</text>
+  <text x="160" y="373" font-size="16" fill="#0f172a" text-anchor="middle">名</text>
+  <text x="206" y="373" font-size="16" fill="#0f172a" text-anchor="middle">先</text>
+  <text x="252" y="373" font-size="16" fill="#0f172a" text-anchor="middle">生</text>
+  </g>
+  <line x1="36" y1="398" x2="284" y2="398" stroke="#e2e8f0" stroke-width="1" />
+  <text x="160" y="420" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">全50字・書き順・音声・読み方テスト付き</text>
+</svg>
