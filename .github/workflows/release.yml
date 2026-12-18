@@ -151,6 +151,40 @@ jobs:
           api-key-id: ${{ secrets.APPSTORE_API_KEY_ID }}
           api-private-key: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
 
+      - name: Install Provisioning Profile for Xcode 16+/26 & Resolve Metadata
+        id: profile
+        run: |
+          OLD_DIR="$HOME/Library/MobileDevice/Provisioning Profiles"
+          NEW_DIR="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+          mkdir -p "$OLD_DIR" "$NEW_DIR"
+
+          echo "=== Available signing identities ==="
+          security find-identity -v -p codesigning || true
+
+          PROFILE_FILE=$(find "$OLD_DIR" "$NEW_DIR" -maxdepth 1 -name "*.mobileprovision" 2>/dev/null | head -n 1 || true)
+          if [ -z "$PROFILE_FILE" ]; then
+            echo "::error::No .mobileprovision file found for ${APP_ID}. Please create an App Store Distribution Provisioning Profile for '${APP_ID}' in Apple Developer Portal."
+            exit 1
+          fi
+
+          security cms -D -i "$PROFILE_FILE" > /tmp/profile.plist
+          PROFILE_UUID=$(/usr/libexec/PlistBuddy -c "Print :UUID" /tmp/profile.plist)
+          PROFILE_NAME=$(/usr/libexec/PlistBuddy -c "Print :Name" /tmp/profile.plist)
+          PROFILE_TEAM=$(/usr/libexec/PlistBuddy -c "Print :TeamIdentifier:0" /tmp/profile.plist)
+
+          # Copy profile into both legacy and Xcode 16+/26 directories
+          cp "$PROFILE_FILE" "$OLD_DIR/${PROFILE_UUID}.mobileprovision"
+          cp "$PROFILE_FILE" "$NEW_DIR/${PROFILE_UUID}.mobileprovision"
+
+          echo "Detected Provisioning Profile:"
+          echo "  Name: ${PROFILE_NAME}"
+          echo "  UUID: ${PROFILE_UUID}"
+          echo "  Team: ${PROFILE_TEAM}"
+
+          echo "name=${PROFILE_NAME}" >> "$GITHUB_OUTPUT"
+          echo "uuid=${PROFILE_UUID}" >> "$GITHUB_OUTPUT"
+          echo "team_id=${PROFILE_TEAM}" >> "$GITHUB_OUTPUT"
+
       - name: Build & Archive iOS app (.xcarchive)
         run: |
           xcodebuild archive \
@@ -161,10 +195,10 @@ jobs:
             -archivePath build/App.xcarchive \
             MARKETING_VERSION="${{ steps.version.outputs.name }}" \
             CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
-            DEVELOPMENT_TEAM="${{ secrets.APPLE_TEAM_ID }}" \
+            DEVELOPMENT_TEAM="${{ steps.profile.outputs.team_id }}" \
             CODE_SIGN_STYLE=Manual \
             CODE_SIGN_IDENTITY="Apple Distribution" \
-            PROVISIONING_PROFILE_SPECIFIER="${{ secrets.IOS_PROVISIONING_PROFILE_NAME }}"
+            PROVISIONING_PROFILE_SPECIFIER="${{ steps.profile.outputs.name }}"
 
       - name: Generate ExportOptions.plist & Export .ipa
         run: |
@@ -176,13 +210,13 @@ jobs:
             <key>method</key>
             <string>app-store-connect</string>
             <key>teamID</key>
-            <string>${{ secrets.APPLE_TEAM_ID }}</string>
+            <string>${{ steps.profile.outputs.team_id }}</string>
             <key>signingStyle</key>
             <string>manual</string>
             <key>provisioningProfiles</key>
             <dict>
               <key>${{ env.APP_ID }}</key>
-              <string>${{ secrets.IOS_PROVISIONING_PROFILE_NAME }}</string>
+              <string>${{ steps.profile.outputs.name }}</string>
             </dict>
           </dict>
           </plist>
