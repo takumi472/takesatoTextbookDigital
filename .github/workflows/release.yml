@@ -110,6 +110,7 @@ jobs:
   ios:
     name: iOS Release Build & TestFlight Deploy
     runs-on: macos-latest
+    environment: GCP
 
     steps:
       - name: Checkout repository
