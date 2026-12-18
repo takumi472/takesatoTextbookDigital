@@ -23,7 +23,7 @@ on:
       #     - production
 
 env:
-  APP_ID: jp.takesato.textbook
+  APP_ID: DigitalTextbook
 
 jobs:
   # android:
