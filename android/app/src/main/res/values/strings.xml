@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">デジタルテキスト</string>
     <string name="title_activity_main">デジタルテキスト</string>
-    <string name="package_name">jp.takesato.textbook</string>
-    <string name="custom_url_scheme">jp.takesato.textbook</string>
+    <string name="package_name">DigitalTextbook</string>
+    <string name="custom_url_scheme">DigitalTextbook</string>
 </resources>

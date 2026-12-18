@@ -1,4 +1,4 @@
-package jp.takesato.textbook;
+package DigitalTextbook;
 
 import com.getcapacitor.BridgeActivity;
 

@@ -171,19 +171,29 @@ jobs:
           PROFILE_UUID=$(/usr/libexec/PlistBuddy -c "Print :UUID" /tmp/profile.plist)
           PROFILE_NAME=$(/usr/libexec/PlistBuddy -c "Print :Name" /tmp/profile.plist)
           PROFILE_TEAM=$(/usr/libexec/PlistBuddy -c "Print :TeamIdentifier:0" /tmp/profile.plist)
+          APP_IDENTIFIER=$(/usr/libexec/PlistBuddy -c "Print :Entitlements:application-identifier" /tmp/profile.plist)
+          PROFILE_BUNDLE_ID="${APP_IDENTIFIER#${PROFILE_TEAM}.}"
 
-          # Copy profile into both legacy and Xcode 16+/26 directories
-          cp "$PROFILE_FILE" "$OLD_DIR/${PROFILE_UUID}.mobileprovision"
-          cp "$PROFILE_FILE" "$NEW_DIR/${PROFILE_UUID}.mobileprovision"
+          # Copy profile into both legacy and Xcode 16+/26 directories (skip if already identical)
+          OLD_DEST="$OLD_DIR/${PROFILE_UUID}.mobileprovision"
+          NEW_DEST="$NEW_DIR/${PROFILE_UUID}.mobileprovision"
+          if [ "$PROFILE_FILE" != "$OLD_DEST" ]; then
+            cp "$PROFILE_FILE" "$OLD_DEST"
+          fi
+          if [ "$PROFILE_FILE" != "$NEW_DEST" ]; then
+            cp "$PROFILE_FILE" "$NEW_DEST"
+          fi
 
           echo "Detected Provisioning Profile:"
-          echo "  Name: ${PROFILE_NAME}"
-          echo "  UUID: ${PROFILE_UUID}"
-          echo "  Team: ${PROFILE_TEAM}"
+          echo "  Name:      ${PROFILE_NAME}"
+          echo "  UUID:      ${PROFILE_UUID}"
+          echo "  Team:      ${PROFILE_TEAM}"
+          echo "  Bundle ID: ${PROFILE_BUNDLE_ID}"
 
           echo "name=${PROFILE_NAME}" >> "$GITHUB_OUTPUT"
           echo "uuid=${PROFILE_UUID}" >> "$GITHUB_OUTPUT"
           echo "team_id=${PROFILE_TEAM}" >> "$GITHUB_OUTPUT"
+          echo "bundle_id=${PROFILE_BUNDLE_ID}" >> "$GITHUB_OUTPUT"
 
       - name: Build & Archive iOS app (.xcarchive)
         run: |
@@ -193,6 +203,7 @@ jobs:
             -configuration Release \
             -destination "generic/platform=iOS" \
             -archivePath build/App.xcarchive \
+            PRODUCT_BUNDLE_IDENTIFIER="${{ steps.profile.outputs.bundle_id }}" \
             MARKETING_VERSION="${{ steps.version.outputs.name }}" \
             CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
             DEVELOPMENT_TEAM="${{ steps.profile.outputs.team_id }}" \
@@ -215,7 +226,7 @@ jobs:
             <string>manual</string>
             <key>provisioningProfiles</key>
             <dict>
-              <key>${{ env.APP_ID }}</key>
+              <key>${{ steps.profile.outputs.bundle_id }}</key>
               <string>${{ steps.profile.outputs.name }}</string>
             </dict>
           </dict>
