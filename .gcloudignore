@@ -18,6 +18,11 @@ token.json
 source_pdfs/
 scripts/
 node_modules/
+ios/
+android/
+capacitor.config.json
+package.json
+package-lock.json
 gyoza/
 
 # Git & Config

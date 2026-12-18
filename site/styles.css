@@ -50,6 +50,7 @@ html, body {
   background: var(--bg);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .hidden {
@@ -70,6 +71,7 @@ html, body {
   top: 0;
   z-index: 30;
   backdrop-filter: blur(8px);
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 .header-inner {

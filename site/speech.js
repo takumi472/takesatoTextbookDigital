@@ -20,6 +20,43 @@
   var dataUrlCache = new Map(); // Cache small MP3 data URLs for instant replay & Range-free fallback
   var lineHintShown = false;
 
+  // ==================== CAPACITOR NATIVE DETECTION ====================
+  function isCapacitorNative() {
+    try {
+      return Boolean(
+        typeof window !== "undefined" &&
+          window.Capacitor &&
+          typeof window.Capacitor.isNativePlatform === "function" &&
+          window.Capacitor.isNativePlatform()
+      );
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function getCapacitorPlugin(name) {
+    try {
+      if (typeof window !== "undefined" && window.Capacitor && window.Capacitor.Plugins) {
+        return window.Capacitor.Plugins[name] || null;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function getNativeOnlineTtsUrl(chunk) {
+    var base =
+      typeof window !== "undefined" && window.TTS_API_BASE_URL
+        ? String(window.TTS_API_BASE_URL).replace(/\/+$/, "")
+        : "";
+    if (base) {
+      return base + "/api/tts?q=" + encodeURIComponent(chunk);
+    }
+    return (
+      "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ja&q=" +
+      encodeURIComponent(chunk)
+    );
+  }
+
   // Tiny 0.05s silent WAV (used synchronously inside tap gesture to unlock iOS Playback session)
   var SILENT_WAV =
     "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
@@ -199,6 +236,14 @@
       try {
         window.speechSynthesis.cancel();
       } catch (e) {}
+    }
+    if (isCapacitorNative()) {
+      var nativeTts = getCapacitorPlugin("TextToSpeech");
+      if (nativeTts && typeof nativeTts.stop === "function") {
+        try {
+          Promise.resolve(nativeTts.stop()).catch(function () {});
+        } catch (e) {}
+      }
     }
     activeUtterance = null;
   }
@@ -417,6 +462,153 @@
     }
   }
 
+  // ==================== TIER 1B: CAPACITOR NATIVE (ONLINE-FIRST + OFFLINE NATIVE TTS) ====================
+  function speakWithNativeTTS(cleanText, token) {
+    if (token !== playToken || !cleanText) return;
+    var nativeTts = getCapacitorPlugin("TextToSpeech");
+    if (!nativeTts || typeof nativeTts.speak !== "function") {
+      speakWithWebSpeech(cleanText, token, false);
+      return;
+    }
+    try {
+      var opts = {
+        text: cleanText,
+        lang: "ja-JP",
+        rate: speechSlow ? 0.75 : 1.0,
+        pitch: 1.0,
+        volume: 1.0,
+        category: "playback",
+        queueStrategy: 0
+      };
+      Promise.resolve(nativeTts.speak(opts)).catch(function () {
+        if (token === playToken) {
+          speakWithWebSpeech(cleanText, token, false);
+        }
+      });
+    } catch (e) {
+      if (token === playToken) {
+        speakWithWebSpeech(cleanText, token, false);
+      }
+    }
+  }
+
+  function playDataUrlOnAudioEl(dataUrl, el, token, onDone, onFail) {
+    if (token !== playToken) return;
+    el.onended = function () {
+      if (token !== playToken) return;
+      audioUnlocked = true;
+      onDone();
+    };
+    el.onerror = function () {
+      if (token !== playToken) return;
+      onFail();
+    };
+    el.onloadedmetadata = function () { applyPlaybackRate(el); };
+    el.oncanplay = function () { applyPlaybackRate(el); };
+    el.onplaying = function () { applyPlaybackRate(el); };
+
+    el.src = dataUrl;
+    el.muted = false;
+    el.volume = 1.0;
+    applyPlaybackRate(el);
+    try { el.load(); } catch (e) {}
+
+    try {
+      var p = el.play();
+      if (p && typeof p.then === "function") {
+        p.then(function () {
+          if (token === playToken) {
+            audioUnlocked = true;
+            applyPlaybackRate(el);
+          }
+        }).catch(function () {
+          if (token === playToken) onFail();
+        });
+      }
+    } catch (e) {
+      if (token === playToken) onFail();
+    }
+  }
+
+  function fetchNativeOnlineTtsDataUrl(chunk) {
+    var capHttp = getCapacitorPlugin("CapacitorHttp");
+    var url = getNativeOnlineTtsUrl(chunk);
+
+    if (capHttp && typeof capHttp.get === "function") {
+      return capHttp
+        .get({
+          url: url,
+          responseType: "blob",
+          connectTimeout: 3500,
+          readTimeout: 5000,
+          headers: {
+            "User-Agent":
+              "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+            Accept: "*/*"
+          }
+        })
+        .then(function (res) {
+          if (!res || res.status !== 200 || !res.data || typeof res.data !== "string" || res.data.length < 100) {
+            throw new Error("Native HTTP TTS failed: " + (res ? res.status : "no response"));
+          }
+          var b64 = res.data.replace(/^data:[^;]+;base64,/, "").replace(/\s+/g, "");
+          return "data:audio/mpeg;base64," + b64;
+        });
+    }
+
+    return Promise.reject(new Error("CapacitorHttp unavailable"));
+  }
+
+  function playNativeOnlineFirst(chunks, token) {
+    if (token !== playToken || chunks.length === 0) return;
+
+    // If completely offline and first chunk isn't cached, go straight to native offline TTS
+    var isOffline = typeof navigator !== "undefined" && navigator.onLine === false;
+    if (isOffline && !dataUrlCache.has(chunks[0])) {
+      speakWithNativeTTS(chunks.join(" "), token);
+      return;
+    }
+
+    enablePlaybackAudioSession();
+    var el = ensureAudioEl();
+    var idx = 0;
+
+    function playNext() {
+      if (token !== playToken || idx >= chunks.length) return;
+      var currentIdx = idx;
+      var chunk = chunks[idx++];
+      var remainingText = chunks.slice(currentIdx).join(" ");
+
+      function fallbackToNative() {
+        if (token !== playToken) return;
+        speakWithNativeTTS(remainingText, token);
+      }
+
+      var cachedDataUrl = dataUrlCache.get(chunk);
+      if (cachedDataUrl) {
+        playDataUrlOnAudioEl(cachedDataUrl, el, token, playNext, fallbackToNative);
+        return;
+      }
+
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        fallbackToNative();
+        return;
+      }
+
+      fetchNativeOnlineTtsDataUrl(chunk)
+        .then(function (dataUrl) {
+          if (token !== playToken) return;
+          cacheDataUrl(chunk, dataUrl);
+          playDataUrlOnAudioEl(dataUrl, el, token, playNext, fallbackToNative);
+        })
+        .catch(function () {
+          fallbackToNative();
+        });
+    }
+
+    playNext();
+  }
+
   // ==================== PUBLIC API ====================
   function speakJa(text) {
     var clean = stripRubyForSpeech(text);
@@ -428,6 +620,14 @@
 
     // Synchronously activate Playback audio session inside the tap gesture
     enablePlaybackAudioSession();
+
+    // Capacitor Native App (iOS / Android):
+    // Online TTS first (same voice quality as Web), automatic offline fallback to native OS TTS
+    if (isCapacitorNative()) {
+      var nativeChunks = splitTextForTTS(clean);
+      playNativeOnlineFirst(nativeChunks, token);
+      return;
+    }
 
     // Prefer HTML5 <audio> via /api/tts:
     // - Plays even when iPhone is in Silent Mode (マナーモード)!

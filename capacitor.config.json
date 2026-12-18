@@ -1,0 +1,15 @@
+{
+  "appId": "jp.takesato.textbook",
+  "appName": "デジタルテキスト",
+  "webDir": "site",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "allowsLinkPreview": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

@@ -21,6 +21,11 @@ deploy.sh
 cloudbuild.yaml
 README.md
 node_modules/
+ios/
+android/
+capacitor.config.json
+package.json
+package-lock.json
 gyoza/
 
 # Git & Config

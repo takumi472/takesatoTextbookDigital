@@ -1,0 +1,24 @@
+{
+  "name": "takesato-textbook-digital",
+  "version": "1.0.0",
+  "private": true,
+  "description": "デジタルテキスト (iOS / Android / Web)",
+  "scripts": {
+    "cap:sync": "npx cap sync",
+    "cap:sync:ios": "npx cap sync ios",
+    "cap:sync:android": "npx cap sync android",
+    "cap:open:ios": "npx cap open ios",
+    "cap:open:android": "npx cap open android",
+    "android:apk": "npx cap sync android && cd android && JAVA_HOME=/Users/thantsinphyo/Library/Android/jdk-21/Contents/Home ANDROID_HOME=/Users/thantsinphyo/Library/Android/sdk ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "^6.1.0",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
